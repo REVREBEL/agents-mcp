@@ -1,13 +1,23 @@
 {
-  "name": ".mcp",
+  "name": "mcp-mothership",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Centralized MCP Server Hub",
+  "main": "ecosystem.config.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop all",
+    "restart": "pm2 restart ecosystem.config.js",
+    "reload": "pm2 reload all",
+    "status": "pm2 list",
+    "logs": "pm2 logs",
+    "monit": "pm2 monit",
+    "flush": "pm2 flush",
+    "save": "pm2 save",
+    "update-repos": "git submodule update --remote --merge",
+    "cleanup": "pm2 delete all && pm2 flush"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["agents", "mcp"],
+  "author": "REVREBEL, Gary Stringham",
   "license": "ISC",
   "packageManager": "pnpm@10.32.1",
   "dependencies": {
