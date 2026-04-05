@@ -1,0 +1,1 @@
+pm2 start  mcp_1password/dist/index.js --name 1password-mcp

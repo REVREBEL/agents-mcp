@@ -1,0 +1,133 @@
+{
+  "mcpServers": {
+    "1password": {
+      "type": "stdio",
+      "command": "op",
+      "args": [ "run", "--", "npx", "-y", "@takescake/1password-mcp" ],
+      "env": { "OP_SERVICE_ACCOUNT_TOKEN": "op://AI/N8N API/MCP API Token" }
+    },
+    "agentic-tools": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@pimzino/agentic-tools-mcp"],
+      "env": { "WORKING_DIRECTORY": "/Users/garystringham/github-revrebel" }
+    },
+    "bigquery": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@toolbox-sdk/server@>=0.26.0", "--prebuilt", "bigquery", "--stdio", "--user-agent-metadata", "gemini-cli"],
+      "env": { "BIGQUERY_LOCATION": "us-central1", "BIGQUERY_PROJECT": "devrebel-big-query-database" }
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-chrome-devtools", "--autoConnect", "--browser-url", "http://127.0.0.1:9222"]
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "supergateway", "--sse", "https://mcp.context7.com/mcp", "--header", "CONTEXT7_API_KEY: op://AI/Context7/token"]
+    },
+    "data-extractor": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "mcp-server-dump"]
+    },
+    "documcp": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "documcp"]
+    },
+    "documcpserver": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@myjungle/docu-mcp-server"]
+    },
+    "duckduckgo": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@agnusdei1207/mcp-duckduckgo"]
+    },
+    "figma": {
+      "type": "sse",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "github:codemaestroai/filesystem-mcp", "/Users/garystringham/github-revrebel", "/Users/garystringham/mcp", "/Users/garystringham/.agents"],
+      "env": { "MCP_FILESYSTEM_INCLUDE_HIDDEN": "true" }
+    },
+    "git": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-git"]
+    },
+    "github": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "/Users/garystringham/.nvm/current/bin/node", "/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "op://AI/Github/Github-Personal-Token" }
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "/Users/garystringham/.nvm/current/bin/node", "/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-memory" ], 
+      "env": { "MEM_PATH": "/Users/garystringham/mcp/mcp_server-memory/AI_Memory/graph.json" }
+    },
+    "n8n-mcp": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "/Users/garystringham/.nvm/current/bin/node", "/Users/garystringham/.nvm/current/bin/npx", "-y", "supergateway", "--streamableHttp", "https://n8n.revrebel.io/mcp-server/http", "--header", "Authorization: Bearer op://AI/N8N API/MCP API Token"]
+    },
+    "nuxt": {
+      "type": "sse",
+      "url": "https://mcp.nuxt.com/sse"
+    },
+    "open_web_search": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@aas-ee/mcp-server-open-web-search"]
+    },
+    "postgres": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "/Users/garystringham/.nvm/current/bin/node", "/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-postgres"],
+      "env": { "DATABASE_URL": "op://AI/Postgres/connection_url" },
+      "disabled": true
+    },
+    "sequentialThinking": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "shadcn": {
+      "type": "stdio",
+      "command": "/Users/garystringham/.nvm/current/bin/node",
+      "args": ["/Users/garystringham/.nvm/current/bin/npx", "-y", "shadcn@latest", "mcp"],
+      "env": { "COMPONENTS_JSON_PATH": "/Users/garystringham/github-revrebel/Shadcn/main_project/revrebel-metrics/components.json" }
+    },
+    "terminal": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "/Users/garystringham/.nvm/current/bin/node", "/Users/garystringham/.nvm/current/bin/npx", "-y", "@modelcontextprotocol/server-shell"],
+      "env": { 
+        "CWD": "/Users/garystringham/.agents", 
+        "PATH": "/Users/garystringham/.nvm/current/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" 
+      }
+    },
+    "webflow": {
+      "type": "sse",
+      "url": "https://mcp.webflow.com/sse"
+    },
+    "workspace": {
+      "type": "stdio",
+      "command": "/usr/local/bin/op",
+      "args": ["run", "--", "/Users/garystringham/.nvm/current/bin/node", "/Users/garystringham/.nvm/current/bin/npx", "-y", "@aaronsb/google-workspace-mcp"],
+      "env": { 
+        "GOOGLE_WORKSPACE_CLI_CREDENTIALS_FILE": "/Users/garystringham/.agents/credentials/service-account.json", 
+        "GOOGLE_WORKSPACE_CLI_IMPERSONATED_USER": "gary@revrebel.io" 
+      }
+    }
+  }
+}

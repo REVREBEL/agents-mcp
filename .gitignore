@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# MCP Cloned Repos Dependencies
+mcp-git-repos/**/node_modules/
+mcp-git-repos/**/dist/
+
+# Logs
+logs/
+*.log
+
+# System
+.DS_Store
+
+# Local Env (If you ever use .env files instead of 1Password)
+.env
