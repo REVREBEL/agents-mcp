@@ -124,7 +124,7 @@ function resolvePackageEntry(pkgName, options = {}) {
   }
 }
 
-// --- Resolve Supergateway ---
+// --- RESOLVE SUPERGATEWAY ---
 const SUPERGATEWAY_JS = resolvePackageEntry("supergateway", {
   subPath: "dist/index.js",
 });
@@ -158,6 +158,10 @@ const WF_PROD_TOKEN = getSecret("op://AI/Webflow API/REVREBEL_PRODUCTION");
 const WF_STYLE_TOKEN = getSecret("op://AI/Webflow API/REBEL_STYLE_LIBRARY");
 const WF_DEV_TOKEN = getSecret("op://AI/Webflow API/REVREBEL_DEV");
 
+// --- HELPER FOR BUILDING STANDARDIZED STREAMABLE HTTP GATEWAY ARG STRINGS
+const mcpArgs = (port, cmd) =>
+  `${SUPERGATEWAY_JS} --outputTransport streamableHttp --stateful --port ${port} --streamableHttpPath /mcp --cors --stdio "${cmd}"`;
+
 console.log(`✅ Secrets resolved for ${WORK_EMAIL}. Launching fleet.`);
 
 module.exports = {
@@ -171,7 +175,7 @@ module.exports = {
       name: "mcp-agentic-tools",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6511 --stdio "${NODE_PATH} ${resolvePackageEntry("@pimzino/agentic-tools-mcp")}"`,
+      args: mcpArgs(6511, `${NODE_PATH} ${resolvePackageEntry("@pimzino/agentic-tools-mcp")}`),
       env: { WORKING_DIRECTORY: PROJECT_PATH },
     },
 
@@ -180,7 +184,10 @@ module.exports = {
       name: "mcp-bigquery",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6512 --stdio "${NODE_PATH} ${resolvePackageEntry("@toolbox-sdk/server")} --prebuilt bigquery --stdio --user-agent-metadata gemini-cli"`,
+      args: mcpArgs(
+        6512,
+        `${NODE_PATH} ${resolvePackageEntry("@toolbox-sdk/server")} --prebuilt bigquery --stdio --user-agent-metadata gemini-cli`,
+      ),
       env: {
         BIGQUERY_LOCATION: BIGQUERY_LOCATION,
         BIGQUERY_PROJECT: BIGQUERY_PROJECT,
@@ -192,7 +199,10 @@ module.exports = {
       name: "mcp-chrome-devtools",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6513 --stdio "${NODE_PATH} ${resolvePackageEntry("chrome-devtools-mcp")}" --autoConnect --browser-url http://127.0.0.1:9222`,
+      args: mcpArgs(
+        6513,
+        `${NODE_PATH} ${resolvePackageEntry("chrome-devtools-mcp")} --autoConnect --browser-url http://127.0.0.1:9222`,
+      ),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  CONTEXT7 (Port 6514) ---
@@ -200,7 +210,7 @@ module.exports = {
       name: "mcp-context7",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6514 --stdio "${NODE_PATH} ${resolvePackageEntry("@upstash/context7-mcp")} --api-key ${CONTEXT7_KEY}"`,
+      args: mcpArgs(6514, `${NODE_PATH} ${resolvePackageEntry("@upstash/context7-mcp")} --api-key ${CONTEXT7_KEY}`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  DOCUMCP (Port 6515) ---
@@ -208,7 +218,7 @@ module.exports = {
       name: "mcp-documcp",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6515 --stdio "${NODE_PATH} ${resolvePackageEntry("documcp")}"`,
+      args: mcpArgs(6515, `${NODE_PATH} ${resolvePackageEntry("documcp")}`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  DOCUMCP SERVER (Port 6516) ---
@@ -216,7 +226,7 @@ module.exports = {
       name: "mcp-documcp-server",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6516 --stdio "${NODE_PATH} ${resolvePackageEntry("@myjungle/docu-mcp-server")}"`,
+      args: mcpArgs(6516, `${NODE_PATH} ${resolvePackageEntry("@myjungle/docu-mcp-server")}`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  FILESYSTEM (Port 6517) ---
@@ -224,15 +234,18 @@ module.exports = {
       name: "mcp-filesystem",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6517 --stdio "${NODE_PATH} ${resolvePackageEntry("@modelcontextprotocol/server-filesystem")} ${PROJECT_PATH} ${MCP_PATH} ${AGENTS_PATH}"`,
+      args: mcpArgs(
+        6517,
+        `${NODE_PATH} ${resolvePackageEntry("@modelcontextprotocol/server-filesystem")} ${PROJECT_PATH} ${MCP_PATH} ${AGENTS_PATH}`,
+      ),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  GIT (Port 6518) ---
     {
       name: "mcp-git",
       cwd: MCP_PATH,
-      script: UVX_PATH,
-      args: `mcp-server-git`,
+      script: NODE_PATH,
+      args: mcpArgs(6518, `${UVX_PATH} mcp-server-git`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  OPEN WEB SEARCH (Port 6519) ---
@@ -240,12 +253,23 @@ module.exports = {
       name: "mcp-open-web-search",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6519 --stdio "${NODE_PATH} ${resolvePackageEntry("open-websearch")}"`,
+      args: mcpArgs(6519, `${NODE_PATH} ${resolvePackageEntry("open-websearch")}`),
       env: {
         MODE: "stdio",
         DEFAULT_SEARCH_ENGINE: "brave",
         ALLOWED_SEARCH_ENGINES: "bing,baidu,duckduckgo,exa,brave",
       },
+    },
+
+    // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  SEQUENTIAL THINKING (Port 6525) ---
+    {
+      name: "mcp-sequential-thinking",
+      cwd: MCP_PATH,
+      script: NODE_PATH,
+      args: mcpArgs(
+        6525,
+        `${NODE_PATH} ${resolvePackageEntry("@modelcontextprotocol/server-sequential-thinking")} ${PROJECT_PATH} ${MCP_PATH} ${AGENTS_PATH}`,
+      ),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  SHADCN (Port 6520) ---
@@ -255,7 +279,7 @@ module.exports = {
             name: "mcp-shadcn",
             cwd: MCP_PATH,
             script: NODE_PATH,
-            args: `${SUPERGATEWAY_JS} --port 6520 --stdio "${NODE_PATH} ${SHADCN_ENTRY} mcp"`,
+            args: mcpArgs(6520, `${NODE_PATH} ${SHADCN_ENTRY} mcp`),
             env: {
               COMPONENTS_JSON_PATH: `${PROJECT_PATH}/Shadcn/main_project/revrebel-metrics/components.json`,
             },
@@ -268,11 +292,11 @@ module.exports = {
       name: "mcp-workspace",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6522 --stdio "${NODE_PATH} ${resolvePackageEntry("@aaronsb/google-workspace-mcp")}"`,
+      args: mcpArgs(6522, `${NODE_PATH} ${resolvePackageEntry("@aaronsb/google-workspace-mcp")}`),
       env: {
         GOOGLE_WORKSPACE_CLI_CREDENTIALS_JSON: GOOGLE_CREDS,
         GOOGLE_WORKSPACE_CLI_IMPERSONATED_USER: WORK_EMAIL,
-        GOOGLE_CLIENT_ID: GOOGLE_CLIENT_SECRET,
+        GOOGLE_CLIENT_ID: GOOGLE_CLIENT_ID,
         GOOGLE_CLIENT_SECRET: GOOGLE_CLIENT_SECRET,
       },
     },
@@ -285,8 +309,8 @@ module.exports = {
     {
       name: "mcp-github",
       cwd: MCP_PATH,
-      script: path.join(MCP_PATH, "mcp-git-repos/mcp-github/github-mcp-server"),
-      args: `stdio --toolsets all`,
+      script: NODE_PATH,
+      args: mcpArgs(6510, `${path.join(MCP_PATH, "mcp-git-repos/mcp-github/github-mcp-server")} stdio --toolsets all`),
       env: { GITHUB_PERSONAL_ACCESS_TOKEN: GITHUB_TOKEN },
     },
 
@@ -295,7 +319,7 @@ module.exports = {
       name: "mcp-n8n",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6504 --stdio "${NODE_PATH} ${resolvePackageEntry("n8n-mcp")}"`,
+      args: mcpArgs(6504, `${NODE_PATH} ${resolvePackageEntry("n8n-mcp")}`),
       env: {
         N8N_API_URL: "https://n8n.revrebel.io/",
         N8N_API_KEY: N8N_KEY,
@@ -308,15 +332,15 @@ module.exports = {
       name: "mcp-terminal",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6503 --stdio "${NODE_PATH} ${resolvePackageEntry("mcp-server-terminal")}"`,
+      args: mcpArgs(6503, `${NODE_PATH} ${resolvePackageEntry("mcp-server-terminal")}`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  1PASSWORD REPO (Port 6505) ---
     {
-      name: "mcp-1password-repo",
+      name: "mcp-1password",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6505 --stdio "${NODE_PATH} ${path.join(MCP_PATH, "mcp-git-repos/mcp-1password/dist/index.js")}"`,
+      args: mcpArgs(6505, `${NODE_PATH} ${path.join(MCP_PATH, "mcp-git-repos/mcp-1password/dist/index.js")}`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  AGENT MEMORY (Port 6506) ---
@@ -324,7 +348,7 @@ module.exports = {
       name: "mcp-agent-memory",
       cwd: path.join(MCP_PATH, "mcp-git-repos/mcp-agent-memory"),
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6506 --stdio "${NODE_PATH} ./out/mcp-server/server.js"`,
+      args: mcpArgs(6506, `${NODE_PATH} ./out/mcp-server/server.js`),
     },
 
     // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -336,8 +360,11 @@ module.exports = {
       name: "mcp-duckduckgo",
       cwd: path.join(MCP_PATH, "mcp-python/mcp_duckduckgo"),
       script: NODE_PATH,
-      // We use the full path to the .mcp folder to fix 'bad interpreter'
-      args: `${SUPERGATEWAY_JS} --port 6507 --stdio "${path.join(MCP_PATH, "mcp-python/mcp_duckduckgo/.venv/bin/python3")} ${path.join(MCP_PATH, "mcp-python/mcp_duckduckgo/.venv/bin/duckduckgo-mcp-server")}"`,
+      args: mcpArgs(
+        6507,
+        `${path.join(MCP_PATH, "mcp-python/mcp_duckduckgo/.venv/bin/python3")} ${path.join(MCP_PATH, "mcp-python/mcp_duckduckgo/.venv/bin/duckduckgo-mcp-server")}`,
+      ),
+      env: { DDG_SAFE_SEARCH: "OFF", DDG_REGION: "us-en" },
     },
 
     // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -346,18 +373,18 @@ module.exports = {
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  STRATEGY DB  (Port 6508) ---
     {
-      name: "postgres-strategy",
+      name: "mcp-postgres-strategy",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6508 --stdio "${NODE_PATH} ${resolvePackageEntry("enhanced-postgres-mcp-server")} ${STRATEGY_DB}"`,
+      args: mcpArgs(6508, `${NODE_PATH} ${resolvePackageEntry("enhanced-postgres-mcp-server")} ${STRATEGY_DB}`),
     },
 
     // MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM  SURVEJS DB (Port 6509) ---
     {
-      name: "postgres-surveyjs",
+      name: "mcp-postgres-surveyjs",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6509 --stdio "${NODE_PATH} ${resolvePackageEntry("enhanced-postgres-mcp-server")} ${SURVEYJS_DB}"`,
+      args: mcpArgs(6509, `${NODE_PATH} ${resolvePackageEntry("enhanced-postgres-mcp-server")} ${SURVEYJS_DB}`),
     },
 
     // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -369,7 +396,7 @@ module.exports = {
       name: "mcp-webflow-revrebel-production",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6521 --stdio "${NODE_PATH} ${resolvePackageEntry("webflow-mcp-server")}"`,
+      args: mcpArgs(6521, `${NODE_PATH} ${resolvePackageEntry("webflow-mcp-server")}`),
       env: { WEBFLOW_TOKEN: WF_PROD_TOKEN },
     },
 
@@ -378,7 +405,7 @@ module.exports = {
       name: "mcp-webflow-style-guide",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6523 --stdio "${NODE_PATH} ${resolvePackageEntry("webflow-mcp-server")}"`,
+      args: mcpArgs(6523, `${NODE_PATH} ${resolvePackageEntry("webflow-mcp-server")}`),
       env: { WEBFLOW_TOKEN: WF_STYLE_TOKEN },
     },
 
@@ -387,7 +414,7 @@ module.exports = {
       name: "mcp-webflow-revrebel-dev",
       cwd: MCP_PATH,
       script: NODE_PATH,
-      args: `${SUPERGATEWAY_JS} --port 6524 --stdio "${NODE_PATH} ${resolvePackageEntry("webflow-mcp-server")}"`,
+      args: mcpArgs(6524, `${NODE_PATH} ${resolvePackageEntry("webflow-mcp-server")}`),
       env: { WEBFLOW_TOKEN: WF_DEV_TOKEN },
     },
   ],
