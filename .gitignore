@@ -39,3 +39,9 @@ Thumbs.db
 .vscode/
 *.sublime-project
 *.sublime-workspace
+
+
+# Ignore lockfiles inside submodules
+mcp-git-repos/**/pnpm-lock.yaml
+mcp-git-repos/**/package-lock.json
+mcp-git-repos/**/yarn.lock
