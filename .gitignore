@@ -1,23 +1,41 @@
-# Dependencies
+# --- Dependencies & Lockfiles ---
 node_modules/
 .pnpm-debug.log
 
-# Python
+# --- PM2 & Runtime ---
+logs/
+*.log
+pids/
+dump.pm2
+
+# --- Python / Virtual Envs ---
 __pycache__/
 .venv/
 venv/
 *.pyc
+.python-version
+.pytest_cache/
 
-# MCP Cloned Repos Dependencies
+# --- MCP Repos & Builds ---
+# Ignore the build outputs and dependencies of your cloned repos
 mcp-git-repos/**/node_modules/
 mcp-git-repos/**/dist/
+mcp-git-repos/**/build/
+mcp-git-repos/**/.next/
 
-# Logs
-logs/
-*.log
-
-# System
-.DS_Store
-
-# Local Env (If you ever use .env files instead of 1Password)
+# --- Security & Secrets (CRITICAL) ---
 .env
+*.pem
+*.key
+.op/
+
+# MCP-specific security file to prevent AI from reading sensitive local files
+.mcpignore 
+
+# --- System & IDE ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
