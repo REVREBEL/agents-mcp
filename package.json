@@ -13,10 +13,14 @@
     "monit": "pm2 monit",
     "flush": "pm2 flush",
     "save": "pm2 save",
-    "update-repos": "git submodule update --remote --merge",
+    "update": "git submodule update --remote --merge",
+    "kill": "lsof -ti:6503,6504,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6515,6516,6517,6518,6519,6520,6521,6522,6523,6524 | xargs kill -9 2>/dev/null",
     "cleanup": "pm2 delete all && pm2 flush"
   },
-  "keywords": ["agents", "mcp"],
+  "keywords": [
+    "agents",
+    "mcp"
+  ],
   "author": "REVREBEL, Gary Stringham",
   "license": "ISC",
   "packageManager": "pnpm@10.32.1",
@@ -34,6 +38,7 @@
     "mcp-server-terminal": "^1.0.5",
     "n8n-mcp": "^2.47.1",
     "open-websearch": "^2.1.5",
+    "shadcn": "^4.1.2",
     "supergateway": "^3.4.3",
     "webflow-mcp-server": "^1.0.0"
   }

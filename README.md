@@ -24,6 +24,24 @@ From the `~/.mcp` directory, use these commands:
 - `/mcp-python`: Python-based MCP servers with isolated `.venv` environments.
 - `ecosystem.config.js`: The master configuration file mapping servers to local ports (3001+).
 
+```text
+├── _archive
+├── dev-ecosystem.config.js
+├── ecosystem.config.js
+├── mcp-git-repos
+│   ├── mcp-1password
+│   ├── mcp-agent-memory
+│   ├── mcp-github
+│   └── mcp-wikijs
+├── mcp-python
+│   ├── mcp_duckduckgo
+│   └── mcp-zilliz
+├── node_modules
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+└── README.md
+```
 ---
 
 ## Common PM2 Operations (via pnpm)
@@ -39,6 +57,15 @@ From the `~/.mcp` directory, use these commands:
 | `pnpm cleanup` | Wipes the PM2 process list and clears old log files. |
 
 ---
+## Bulk Management Commands
+Use these commands to manage the entire "Mothership" at once.
+
+| pnpm Command | Direct PM2 Command | Description |
+| :--- | :--- | :--- |
+| `pnpm start` | `pm2 start ecosystem.config.js` | **Cold Start:** Launches all servers defined in the config file. |
+| `pnpm restart` | `pm2 restart ecosystem.config.js` | **Hard Reset:** Re-reads the config file and restarts every process. |
+| `pnpm stop-all` | `pm2 stop all` | **Pause:** Stops all running processes but keeps them in the list. |
+| `pnpm start-all` | `pm2 start all` | **Resume:** Restarts all processes currently in the 'stopped' state. |
 
 ## Direct PM2 CLI Reference
 While `pnpm` aliases are recommended for daily use, these direct commands provide granular control over individual servers.
@@ -53,16 +80,7 @@ While `pnpm` aliases are recommended for daily use, these direct commands provid
 | `pm2 delete <name>` | Remove a server from the PM2 list entirely. |
 | `pm2 startup` | Generates the command to freeze PM2 into your Mac's system launch. |
 
-## Bulk Management Commands
-Use these commands to manage the entire "Mothership" at once.
-
-| pnpm Command | Direct PM2 Command | Description |
-| :--- | :--- | :--- |
-| `pnpm start` | `pm2 start ecosystem.config.js` | **Cold Start:** Launches all servers defined in the config file. |
-| `pnpm restart` | `pm2 restart ecosystem.config.js` | **Hard Reset:** Re-reads the config file and restarts every process. |
-| `pnpm stop-all` | `pm2 stop all` | **Pause:** Stops all running processes but keeps them in the list. |
-| `pnpm start-all` | `pm2 start all` | **Resume:** Restarts all processes currently in the 'stopped' state. |
-
+---
 
 ### Troubleshooting a Single Server
 If one server is showing 'errored' while the others are 'online':
@@ -74,8 +92,13 @@ If one server is showing 'errored' while the others are 'online':
 
 ## Security & Secrets
 This repository is configured to use the **1Password Service Account**. 
+
+The `ecosystem.config.js` is "Self-Priming." It uses Node's `execSync` to fetch the `OP_SERVICE_ACCOUNT_TOKEN` the moment it starts. This allows the servers to run in total silence without biometric prompts.
+
 - **Environment Variables:** Secrets are resolved at runtime using `$(op read "op://vault/item/field")`.
 - **Zero-Prompt:** Because a Service Account token is used, no biometric or master password prompts will appear during server startup.
+
+---
 
 ## Connecting Clients
 Point your AI clients to the following local SSE endpoints:
