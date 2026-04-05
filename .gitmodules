@@ -1,0 +1,12 @@
+[submodule "mcp-git-repos/mcp-1password"]
+	path = mcp-git-repos/mcp-1password
+	url = https://github.com/CakeRepository/1Password-MCP.git
+[submodule "mcp-git-repos/mcp-agent-memory"]
+	path = mcp-git-repos/mcp-agent-memory
+	url = https://github.com/webzler/agentMemory
+[submodule "mcp-git-repos/mcp-github"]
+	path = mcp-git-repos/mcp-github
+	url = https://github.com/github/github-mcp-server.git
+[submodule "mcp-git-repos/mcp-wikijs"]
+	path = mcp-git-repos/mcp-wikijs
+	url = https://github.com/heAdz0r/wikijs-mcp-server.git
