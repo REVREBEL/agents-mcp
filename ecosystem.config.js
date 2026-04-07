@@ -149,6 +149,7 @@ const SA_TOKEN = getSecret("op://AI/1Password/OP_SA_PATH");
 const GITHUB_TOKEN = getSecret("op://AI/Github/GITHUB_PERSONAL_ACCESS_TOKEN");
 const CONTEXT7_KEY = getSecret("op://AI/Context7/API_Key");
 const N8N_KEY = getSecret("op://AI/N8N/N8N_API_KEY");
+const N8N_URL = process.env.N8N_API_URL || "http://192.168.8.105:5678";
 const GOOGLE_CREDS = getSecret("op://AI/GCP/GOOGLE_WORKSPACE_CLI_CREDENTIALS_JSON.json");
 const GOOGLE_CLIENT_ID = getSecret("op://AI/GCP Oauth/GOOGLE_CLIENT_ID");
 const GOOGLE_CLIENT_SECRET = getSecret("op://AI/GCP Oauth/GOOGLE_CLIENT_SECRET");
@@ -321,7 +322,7 @@ module.exports = {
       script: NODE_PATH,
       args: mcpArgs(6504, `${NODE_PATH} ${resolvePackageEntry("n8n-mcp")}`),
       env: {
-        N8N_API_URL: "https://n8n.revrebel.io/",
+        N8N_API_URL: N8N_URL,
         N8N_API_KEY: N8N_KEY,
         NODE_OPTIONS: "--dns-result-order=ipv4first",
       },

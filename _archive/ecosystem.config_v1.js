@@ -195,6 +195,7 @@ module.exports = {
         N8N_API_KEY: N8N_KEY,
         MCP_MODE: "stdio",
         LOG_LEVEL: "error",
+        DISABLE_CONSOLE_OUTPUT: true,
         NODE_OPTIONS: `--dns-result-order='ipv4first'`,
       },
     },
