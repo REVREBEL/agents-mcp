@@ -38,7 +38,7 @@
     "mcp-cli": "^1.0.5",
     "mcp-server-terminal": "^1.0.5",
     "n8n-mcp": "^2.47.1",
-    "open-websearch": "^2.1.5",
+    "open-websearch": "^2.1.10",
     "shadcn": "^4.1.2",
     "supergateway": "^3.4.3",
     "webflow-mcp-server": "^1.0.0"
