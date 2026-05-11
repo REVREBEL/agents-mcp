@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@aaronsb/google-workspace-mcp':
-        specifier: ^2.3.0
-        version: 2.3.0(zod@4.3.6)
+        specifier: ^2.6.1
+        version: 2.6.1(zod@4.3.6)
       '@modelcontextprotocol/server-filesystem':
         specifier: ^2026.1.14
         version: 2026.1.14(zod@4.3.6)
@@ -66,8 +66,8 @@ importers:
 
 packages:
 
-  '@aaronsb/google-workspace-mcp@2.3.0':
-    resolution: {integrity: sha512-ohzljvn31pKM2Fx1VNbfrib1MbphQccu+qqNeqkvg9AivH2P8dH9L2FRZ6WhrDym78tOR7Pi/ncQlfYnKKJr2A==}
+  '@aaronsb/google-workspace-mcp@2.6.1':
+    resolution: {integrity: sha512-6eboT9aqljj5gHuD/NkU3J0tef14m4PQOiyYrbP6CuM4Si+VjFnqAcBy63krqzY+dU4HgPs8Rdjatt5p4Vulhw==}
     hasBin: true
 
   '@antfu/install-pkg@1.1.0':
@@ -3603,6 +3603,7 @@ packages:
 
   uuid@10.0.0:
     resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@11.1.0:
@@ -3611,6 +3612,7 @@ packages:
 
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   validate-npm-package-name@7.0.2:
@@ -3804,7 +3806,7 @@ packages:
 
 snapshots:
 
-  '@aaronsb/google-workspace-mcp@2.3.0(zod@4.3.6)':
+  '@aaronsb/google-workspace-mcp@2.6.1(zod@4.3.6)':
     dependencies:
       '@googleworkspace/cli': 0.22.5
       '@modelcontextprotocol/sdk': 1.29.0(zod@4.3.6)
