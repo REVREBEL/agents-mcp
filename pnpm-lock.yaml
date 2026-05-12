@@ -45,8 +45,8 @@ importers:
         specifier: ^1.0.5
         version: 1.0.5
       n8n-mcp:
-        specifier: ^2.47.1
-        version: 2.47.1
+        specifier: ^2.51.3
+        version: 2.51.3
       open-websearch:
         specifier: ^2.1.5
         version: 2.1.5
@@ -2621,8 +2621,8 @@ packages:
     resolution: {integrity: sha512-WWdIxpyjEn+FhQJQQv9aQAYlHoNVdzIzUySNV1gHUPDSdZJ3yZn7pAAbQcV7B56Mvu881q9FZV+0Vx2xC44VWA==}
     engines: {node: ^18.17.0 || >=20.5.0}
 
-  n8n-mcp@2.47.1:
-    resolution: {integrity: sha512-7rHFCbYEVUoo2bQMU38qyJxYDAMn6o/uer7DO97rETCaygYcyYKNHr+0v9U4/xQtt0fLrXZaVVbKKUfkcPl6Bg==}
+  n8n-mcp@2.51.3:
+    resolution: {integrity: sha512-1TqzUyifuyxlumPTWUcQFMXVsbmAv9S5TJznns0FTALNPO3R/YoGSotHdjS+MdFFpTVMLb6Cwm6yOIUvcmllxQ==}
     engines: {node: '>=16.0.0'}
     hasBin: true
 
@@ -3603,6 +3603,7 @@ packages:
 
   uuid@10.0.0:
     resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@11.1.0:
@@ -3611,6 +3612,7 @@ packages:
 
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   validate-npm-package-name@7.0.2:
@@ -6637,7 +6639,7 @@ snapshots:
 
   mute-stream@2.0.0: {}
 
-  n8n-mcp@2.47.1:
+  n8n-mcp@2.51.3:
     dependencies:
       '@modelcontextprotocol/sdk': 1.20.1
       '@supabase/supabase-js': 2.101.1

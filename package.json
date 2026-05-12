@@ -37,7 +37,7 @@
     "enhanced-postgres-mcp-server": "^1.0.1",
     "mcp-cli": "^1.0.5",
     "mcp-server-terminal": "^1.0.5",
-    "n8n-mcp": "^2.47.1",
+    "n8n-mcp": "^2.51.3",
     "open-websearch": "^2.1.5",
     "shadcn": "^4.1.2",
     "supergateway": "^3.4.3",
